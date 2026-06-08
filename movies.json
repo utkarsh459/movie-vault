@@ -1,0 +1,345 @@
+[
+  {
+    "status": "completed",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.537Z",
+    "updatedAt": "2026-06-02T15:48:48.107Z",
+    "id": 1,
+    "title": "Interstellar",
+    "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+    "tmdbId": 157336,
+    "imdbUrl": "https://www.imdb.com/title/tt0816692/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:50:22.609Z",
+    "id": 2,
+    "title": "Inception",
+    "description": "A skilled thief enters people's dreams to steal secrets and is offered a chance at redemption.",
+    "tmdbId": 27205,
+    "imdbUrl": "https://www.imdb.com/title/tt1375666/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 10,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:50:34.676Z",
+    "id": 3,
+    "title": "The Dark Knight",
+    "description": "Batman faces the Joker, a criminal mastermind who plunges Gotham into chaos.",
+    "tmdbId": 155,
+    "imdbUrl": "https://www.imdb.com/title/tt0468569/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Drama"
+    ],
+    "collections": [],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:50:43.844Z",
+    "id": 4,
+    "title": "Fight Club",
+    "description": "An office worker forms an underground fight club that evolves into something much bigger.",
+    "tmdbId": 550,
+    "imdbUrl": "https://www.imdb.com/title/tt0137523/"
+  },
+  {
+    "status": "havent_watched",
+    "genres": [],
+    "collections": [],
+    "rating": 0,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:45:05.538Z",
+    "id": 5,
+    "title": "The Matrix",
+    "description": "A hacker discovers reality is a simulation controlled by intelligent machines.",
+    "tmdbId": 603,
+    "imdbUrl": "https://www.imdb.com/title/tt0133093/"
+  },
+  {
+    "status": "watching",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:06.375Z",
+    "id": 6,
+    "title": "Avatar",
+    "description": "A marine on an alien planet becomes torn between following orders and protecting a new world.",
+    "tmdbId": 19995,
+    "imdbUrl": "https://www.imdb.com/title/tt0499549/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:13.967Z",
+    "id": 7,
+    "title": "Gladiator",
+    "description": "A betrayed Roman general fights as a gladiator to seek revenge.",
+    "tmdbId": 98,
+    "imdbUrl": "https://www.imdb.com/title/tt0172495/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Drama"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 10,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:21.341Z",
+    "id": 8,
+    "title": "The Shawshank Redemption",
+    "description": "Two imprisoned men build a lasting friendship over decades.",
+    "tmdbId": 278,
+    "imdbUrl": "https://www.imdb.com/title/tt0111161/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:29.832Z",
+    "id": 9,
+    "title": "Forrest Gump",
+    "description": "The extraordinary life journey of a simple man who witnesses historic events.",
+    "tmdbId": 13,
+    "imdbUrl": "https://www.imdb.com/title/tt0109830/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "collections": [],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:36.381Z",
+    "id": 10,
+    "title": "Titanic",
+    "description": "A romance unfolds aboard the ill-fated RMS Titanic.",
+    "tmdbId": 597,
+    "imdbUrl": "https://www.imdb.com/title/tt0120338/"
+  },
+  {
+    "status": "watching",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:43.914Z",
+    "id": 11,
+    "title": "Joker",
+    "description": "A struggling comedian descends into madness and becomes a notorious criminal.",
+    "tmdbId": 475557,
+    "imdbUrl": "https://www.imdb.com/title/tt7286456/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 10,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:51:52.614Z",
+    "id": 12,
+    "title": "The Godfather",
+    "description": "The aging patriarch of a crime family transfers control to his reluctant son.",
+    "tmdbId": 238,
+    "imdbUrl": "https://www.imdb.com/title/tt0068646/"
+  },
+  {
+    "status": "watching",
+    "genres": [
+      "Biography",
+      "Drama"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:00.291Z",
+    "id": 13,
+    "title": "Oppenheimer",
+    "description": "The story of J. Robert Oppenheimer and the creation of the atomic bomb.",
+    "tmdbId": 872585,
+    "imdbUrl": "https://www.imdb.com/title/tt15398776/"
+  },
+  {
+    "status": "watching",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:09.632Z",
+    "id": 14,
+    "title": "Dune",
+    "description": "A young nobleman must survive on a dangerous desert planet.",
+    "tmdbId": 438631,
+    "imdbUrl": "https://www.imdb.com/title/tt1160419/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "collections": [],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:17.492Z",
+    "id": 15,
+    "title": "The Batman",
+    "description": "Batman investigates corruption and a serial killer known as the Riddler.",
+    "tmdbId": 414906,
+    "imdbUrl": "https://www.imdb.com/title/tt1877830/"
+  },
+  {
+    "status": "havent_watched",
+    "genres": [
+      "Action"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:25.410Z",
+    "id": 16,
+    "title": "Top Gun: Maverick",
+    "description": "Maverick returns to train a new generation of elite fighter pilots.",
+    "tmdbId": 361743,
+    "imdbUrl": "https://www.imdb.com/title/tt1745960/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "collections": [],
+    "rating": 8,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:34.498Z",
+    "id": 17,
+    "title": "Spider-Man: No Way Home",
+    "description": "Spider-Man faces villains from alternate universes after a spell goes wrong.",
+    "tmdbId": 634649,
+    "imdbUrl": "https://www.imdb.com/title/tt10872600/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:44.580Z",
+    "id": 18,
+    "title": "Avengers: Endgame",
+    "description": "The Avengers assemble one final time to reverse the devastation caused by Thanos.",
+    "tmdbId": 299534,
+    "imdbUrl": "https://www.imdb.com/title/tt4154796/"
+  },
+  {
+    "status": "watching",
+    "genres": [
+      "Drama"
+    ],
+    "collections": [
+      "my_list"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:50.995Z",
+    "id": 19,
+    "title": "Whiplash",
+    "description": "An ambitious drummer faces a ruthless music instructor.",
+    "tmdbId": 244786,
+    "imdbUrl": "https://www.imdb.com/title/tt2582802/"
+  },
+  {
+    "status": "completed",
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "collections": [
+      "most_liked"
+    ],
+    "rating": 9,
+    "createdAt": "2026-06-02T15:45:05.538Z",
+    "updatedAt": "2026-06-02T15:52:58.681Z",
+    "id": 20,
+    "title": "The Prestige",
+    "description": "Two rival magicians engage in a dangerous battle of obsession and deception.",
+    "tmdbId": 1124,
+    "imdbUrl": "https://www.imdb.com/title/tt0482571/"
+  }
+]
