@@ -181,7 +181,6 @@ class _HomePageState extends State<HomePage>
                     },
                   ),
                 ),
-              // Top card (interactive, swipeable)
               if (movies.isNotEmpty)
                 Positioned(
                   top: 0,
