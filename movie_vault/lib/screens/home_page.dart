@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/movie.dart';
 import '../services/api_service.dart';
-import 'package:url_launcher/url_launcher.dart';
-import '../widgets/movie_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -11,143 +9,47 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
-  final ApiService apiService = ApiService();
-
+class _HomePageState extends State<HomePage> {
+  Offset dragOffset = Offset.zero;
+  double swipeThreshold = 100;
   List<Movie> movies = [];
+  double get rotation => dragOffset.dx / 300;
 
-  bool isLoading = true;
-
-  // Swipe state
-  Offset _dragOffset = Offset.zero;
-  bool _isDragging = false;
-  bool _isAnimating = false;
-  late AnimationController _animController;
-  Offset _animStart = Offset.zero;
-  Offset _animEnd = Offset.zero;
-
-  static const double _swipeThreshold = 100.0;
-  static const double _maxRotation = 0.08;
-
-  double get _rotation =>
-      (_dragOffset.dx / 300).clamp(-_maxRotation, _maxRotation);
-
-  Future<void> openImdb(String url) async {
-    await launchUrl(Uri.parse(url));
-  }
+  final ApiService apiService = ApiService();
 
   Future<void> updateStatus(String movieId, String status) async {
     await apiService.updateStatus(movieId, status);
   }
 
+  bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
-
-    _animController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 300),
-    );
-    _animController.addListener(_onAnimUpdate);
-
     loadMovies();
-  }
-
-  @override
-  void dispose() {
-    _animController.removeListener(_onAnimUpdate);
-    _animController.dispose();
-    super.dispose();
-  }
-
-  void _onAnimUpdate() {
-    if (!_isAnimating) return;
-    setState(() {
-      _dragOffset = Offset.lerp(_animStart, _animEnd, _animController.value)!;
-    });
   }
 
   Future<void> loadMovies() async {
     print('Loading movies...');
 
-    final fetchedMovies = await apiService.getMovies();
+    try {
+      final fetchedMovies = await apiService.getMovies();
 
-    fetchedMovies.shuffle();
+      print('Movies fetched: ${fetchedMovies.length}');
 
-    print('Movies fetched: ${fetchedMovies.length}');
+      fetchedMovies.shuffle();
 
-    setState(() {
-      movies = fetchedMovies;
-      isLoading = false;
-    });
-  }
+      setState(() {
+        movies = fetchedMovies;
+        isLoading = false;
+      });
+    } catch (e) {
+      print('ERROR: $e');
 
-  void _onPanStart(DragStartDetails details) {
-    if (_isAnimating) return;
-    _isDragging = true;
-  }
-
-  void _onPanUpdate(DragUpdateDetails details) {
-    if (!_isDragging) return;
-    setState(() {
-      _dragOffset += details.delta;
-    });
-  }
-
-  void _onPanEnd(DragEndDetails details) {
-    if (!_isDragging) return;
-    _isDragging = false;
-
-    if (_dragOffset.dx.abs() > _swipeThreshold) {
-      _animateCardOffScreen();
-    } else {
-      _animateCardBack();
+      setState(() {
+        isLoading = false;
+      });
     }
-  }
-
-  void _animateCardBack() {
-    _isAnimating = true;
-    _animStart = _dragOffset;
-    _animEnd = Offset.zero;
-    _animController.duration = const Duration(milliseconds: 350);
-    _animController
-      ..reset()
-      ..forward().then((_) {
-        if (!mounted) return;
-        setState(() {
-          _dragOffset = Offset.zero;
-          _isAnimating = false;
-        });
-      });
-  }
-
-  void _animateCardOffScreen() {
-    _isAnimating = true;
-    _animStart = _dragOffset;
-    final dir = _dragOffset.dx.sign;
-    _animEnd = Offset(dir * 600, _dragOffset.dy * 2 + 100);
-    _animController.duration = const Duration(milliseconds: 300);
-    _animController
-      ..reset()
-      ..forward().then((_) {
-        if (!mounted) return;
-        _onCardDismissed();
-      });
-  }
-
-  void _onCardDismissed() {
-    final dir = _dragOffset.dx.sign;
-    final status = dir >= 0 ? 'completed' : 'watching';
-    final movie = movies.last;
-
-    updateStatus(movie.id, status);
-
-    setState(() {
-      movies.removeLast();
-      _dragOffset = Offset.zero;
-      _isAnimating = false;
-    });
   }
 
   @override
@@ -155,71 +57,118 @@ class _HomePageState extends State<HomePage>
     if (isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
-
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Padding(
-        padding: const EdgeInsets.all(48),
-        child: Center(
-          child: Stack(
-            children: [
-              // Bottom cards (non-interactive, stacked)
-              for (
-                int i = movies.length - 2;
-                i >= 0 && i >= movies.length - 3;
-                i--
-              )
-                Positioned(
-                  top: (movies.length - 1 - i) * 12,
-                  left: (movies.length - 1 - i) * 12,
-                  right: (movies.length - 1 - i) * 12,
-                  child: MovieCard(
-                    movie: movies[i],
-                    openImdb: (url) => openImdb(url),
-                    updateCollection: (movieId, collection) async {
-                      await apiService.updateCollection(movieId, collection);
-                    },
-                  ),
-                ),
-              if (movies.isNotEmpty)
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  child: Transform(
-                    transform: Matrix4.identity()
-                      ..setTranslationRaw(_dragOffset.dx, _dragOffset.dy, 0)
-                      ..rotateZ(_rotation),
-                    alignment: Alignment.center,
-                    child: GestureDetector(
-                      onPanStart: _onPanStart,
-                      onPanUpdate: _onPanUpdate,
-                      onPanEnd: _onPanEnd,
-                      child: MovieCard(
-                        movie: movies.last,
-                        openImdb: (url) => openImdb(url),
-                        updateCollection: (movieId, collection) async {
-                          await apiService.updateCollection(
-                            movieId,
-                            collection,
-                          );
-                          setState(() {
-                            final movie = movies.firstWhere(
-                              (m) => m.id == movieId,
-                            );
-                            movie.collections.clear();
-                            if (collection != 'none') {
-                              movie.collections.add(collection);
-                            }
-                          });
-                        },
+      body: Center(
+        child: GestureDetector(
+          onPanUpdate: (details) {
+            setState(() {
+              dragOffset += details.delta;
+            });
+          },
+          onPanEnd: (details) {
+            if (dragOffset.dx.abs() > swipeThreshold) {
+              setState(() {
+                dragOffset = Offset(
+                  dragOffset.dx > 0 ? 500 : -500,
+                  dragOffset.dy,
+                );
+                Future.delayed(const Duration(milliseconds: 300), () {
+                  setState(() {
+                    final movie = movies.last;
+
+                    final status = dragOffset.dx > 0 ? 'completed' : 'watching';
+
+                    updateStatus(movie.id, status);
+
+                    movies.removeLast();
+
+                    dragOffset = Offset.zero;
+                  });
+                });
+              });
+            } else {
+              setState(() {
+                dragOffset = Offset.zero;
+              });
+            }
+          },
+          child: SizedBox(
+            width: 320,
+            height: 520,
+
+            child: Stack(
+              children: [
+                if (dragOffset.dx > 50)
+                  const Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      "COMPLETED",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                ),
-            ],
+
+                if (dragOffset.dx < -50)
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "WATCHING",
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                for (
+                  int i = movies.length > 3 ? movies.length - 3 : 0;
+                  i < movies.length;
+                  i++
+                )
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 300),
+
+                    top: (movies.length - 1 - i) * 10,
+                    left: (movies.length - 1 - i) * 10,
+
+                    child: Transform.scale(
+                      scale: 1 - ((movies.length - 1 - i) * 0.05),
+
+                      child: i == movies.length - 1
+                          ? Transform(
+                              alignment: Alignment.center,
+                              transform: Matrix4.identity()
+                                ..translate(dragOffset.dx, dragOffset.dy)
+                                ..rotateZ(rotation),
+
+                              child: card(movies[i].title),
+                            )
+                          : card(movies[i].title),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget card(String title) {
+    return Container(
+      alignment: Alignment.center,
+      width: 300,
+      height: 500,
+      decoration: BoxDecoration(
+        color: Colors.red,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        title,
+        style: const TextStyle(fontSize: 30, color: Colors.white),
       ),
     );
   }
